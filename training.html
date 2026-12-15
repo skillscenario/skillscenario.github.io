@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Practice practical cybersecurity skills with interactive scenarios, instant feedback, and a final assessment.">
+  <title>Cybersecurity Training — SkillScenario</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="training-page">
+  <header class="app-header">
+    <div class="app-header-left">
+      <a class="brand" href="index.html" aria-label="SkillScenario home"><span class="brand-mark">S</span><span>skillscenario<span class="brand-period">.</span></span></a>
+      <span class="back-home">/ Cybersecurity</span>
+    </div>
+    <div class="app-header-right"><span class="app-pill">LEARNING MODE</span><span class="save-note" id="save-note">Progress saved on this device</span></div>
+  </header>
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Training navigation">
+      <p class="sidebar-title">Your training</p>
+      <button class="sidebar-link active" data-view="home"><span class="side-icon">⌂</span>Overview</button>
+      <div class="sidebar-separator"></div>
+      <p class="sidebar-title">Learning paths</p>
+      <div id="sidebar-categories"></div>
+      <div class="sidebar-separator"></div>
+      <button class="sidebar-link" data-view="assessment"><span class="side-icon">✓</span>Final assessment<span class="side-count">15 Qs</span></button>
+      <button class="sidebar-link" data-view="certificate"><span class="side-icon">✧</span>Certificate</button>
+      <div class="sidebar-progress">
+        <div><span>Overall progress</span><strong id="sidebar-progress-label">0%</strong></div>
+        <div class="small-progress"><span id="sidebar-progress-bar" style="width:0%"></span></div>
+      </div>
+    </aside>
+    <main class="app-main">
+      <div class="mobile-category-select"><label for="mobile-nav" class="visually-hidden">Go to training section</label><select id="mobile-nav"><option value="home">Training overview</option><option value="assessment">Final assessment</option><option value="certificate">Certificate</option></select></div>
+      <div class="app-main-inner" id="app-content"></div>
+    </main>
+  </div>
+  <script src="training.js"></script>
+</body>
+</html>
