@@ -22,5 +22,7 @@ The Payment Link is public by design. Do not put Stripe secret keys in this repo
 - The final assessment contains 15 questions. Passing requires 12 correct answers (80%).
 - Certificates can be downloaded as HTML or printed/saved as PDF.
 - Each employee uses the same public training page independently. There is no company dashboard, cross-device sync, learner roster, or central results reporting in this backend-free MVP.
+- The training page also includes three interactive simulations: investigating a fictional email inbox, responding to an impersonating IT technician, and inspecting a look-alike website. Their scores and progress are stored separately in `localStorage` under `skillscenario-immersive-demos-v1`; they do not change the original 30-scenario completion count.
+- Simulated sites use fictional `.example` addresses. The website exercise accepts only the displayed demo credentials, clears them on submit, and never sends or stores them.
 
 The training is educational and does not replace company-specific policies, legal advice, or a formal security program.

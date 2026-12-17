@@ -22,6 +22,9 @@
       <p class="sidebar-title">Your training</p>
       <button class="sidebar-link active" data-view="home"><span class="side-icon">⌂</span>Overview</button>
       <div class="sidebar-separator"></div>
+      <p class="sidebar-title">Immersive demos</p>
+      <button class="sidebar-link" data-view="demos"><span class="side-icon">◉</span>Interactive simulations<span class="side-count">3</span></button>
+      <div class="sidebar-separator"></div>
       <p class="sidebar-title">Learning paths</p>
       <div id="sidebar-categories"></div>
       <div class="sidebar-separator"></div>
@@ -33,10 +36,11 @@
       </div>
     </aside>
     <main class="app-main">
-      <div class="mobile-category-select"><label for="mobile-nav" class="visually-hidden">Go to training section</label><select id="mobile-nav"><option value="home">Training overview</option><option value="assessment">Final assessment</option><option value="certificate">Certificate</option></select></div>
+      <div class="mobile-category-select"><label for="mobile-nav" class="visually-hidden">Go to training section</label><select id="mobile-nav"><option value="home">Training overview</option><option value="demos">Interactive simulations</option><option value="assessment">Final assessment</option><option value="certificate">Certificate</option></select></div>
       <div class="app-main-inner" id="app-content"></div>
     </main>
   </div>
+  <script src="simulations.js"></script>
   <script src="training.js"></script>
 </body>
 </html>

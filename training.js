@@ -135,13 +135,14 @@ function markActiveNavigation() {
   const categoryButton = currentView === "category" ? document.querySelector(`[data-category="${currentCategory}"]`) : null;
   (categoryButton || viewButton)?.classList.add("active");
   const mobile = document.querySelector("#mobile-nav");
-  if (mobile && currentView !== "category" && ["home", "assessment", "certificate"].includes(currentView)) mobile.value = currentView;
+  if (mobile && currentView !== "category" && ["home", "demos", "assessment", "certificate"].includes(currentView)) mobile.value = currentView;
 }
 
 function navigate(view) {
   currentView = view;
   currentScenario = null;
   if (view === "home") renderHome();
+  else if (view === "demos") renderDemos();
   else if (view === "assessment") renderAssessment();
   else if (view === "certificate") renderCertificate();
   markActiveNavigation();
@@ -175,6 +176,10 @@ function renderHome(categoryFilter = null) {
       <p>${categoryFilter ? escapeHTML(groups[0].hint) + " with short, hands-on decisions and practical feedback." : "Build confidence through realistic situations—not another slide deck. Work at your own pace; your progress stays in this browser."}</p>
       <div class="welcome-actions"><button class="button button-dark" id="start-training">${done ? "Continue training" : "Start your first scenario"} <span aria-hidden="true">→</span></button><span class="completion-chip">✓ &nbsp;Instant feedback · No account needed</span></div>
     </section>
+    <section class="demo-promo">
+      <div class="demo-promo-copy"><p class="eyebrow">A new way to learn · Try the demos</p><h2>Step into the situation.</h2><p>Explore a corporate inbox, handle an unexpected IT chat, or investigate a suspicious website. These three simulations are built to feel like the real workday.</p></div>
+      <button class="button button-dark" id="open-demos">Explore 3 interactive simulations <span aria-hidden="true">→</span></button>
+    </section>
     <div class="dashboard-stats"><div class="stat-card"><small>Scenarios</small><strong>${done}<span> / 30</span></strong><span>completed</span></div><div class="stat-card"><small>Points earned</small><strong>${earned}</strong><span>from completed scenarios</span></div><div class="stat-card"><small>Progress</small><strong>${percent}%</strong><span>across all learning paths</span></div></div>
     ${!categoryFilter ? `<div class="category-grid">${categories.map(category => {
       const count = categoryScenarios(category.id).filter(scenario => state.completed[scenario.id]).length;
@@ -191,11 +196,39 @@ function renderHome(categoryFilter = null) {
     if (next) openScenario(next.id);
     else navigate("assessment");
   });
+  content.querySelector("#open-demos").addEventListener("click", () => navigate("demos"));
   content.querySelectorAll("[data-open-category]").forEach(button => button.addEventListener("click", () => renderHome(button.dataset.openCategory)));
   content.querySelectorAll("[data-scenario]").forEach(button => button.addEventListener("click", () => openScenario(Number(button.dataset.scenario))));
   content.querySelector("[data-go-assessment]")?.addEventListener("click", () => navigate("assessment"));
   markActiveNavigation();
   updateProgress();
+}
+
+function renderDemos() {
+  currentView = "demos";
+  currentScenario = null;
+  currentCategory = null;
+  const demos = window.SkillScenarioSimulations.getSummary();
+  content.innerHTML = `
+    <div class="view-label">IMMERSIVE LEARNING · THREE INTERACTIVE DEMOS</div>
+    <section class="welcome-panel demo-welcome">
+      <p class="eyebrow">YOUR WORKDAY, REIMAGINED</p>
+      <h1>Don’t just learn the signs. Experience the situation.</h1>
+      <p>These simulations put you inside familiar work tools. Explore before deciding, see realistic consequences, and practice the safe response in a space where it’s okay to make a mistake.</p>
+      <div class="welcome-actions"><span class="completion-chip">✓ &nbsp;Fictional environments · No real links, messages, or credentials</span></div>
+    </section>
+    <div class="demo-cards">
+      <article class="demo-card demo-mail-card"><div class="demo-card-top"><span class="demo-app-icon">✉</span><span class="demo-mode">INBOX SIMULATION</span><span class="demo-card-score">${demos.inbox.completed ? `${demos.inbox.points} pts · Complete` : `${demos.inbox.points} pts`}</span></div><h2>Investigate the inbox</h2><p>Open a working mailbox, verify senders, inspect links and a suspicious attachment, then report or trust each message.</p><div class="demo-feature-row"><span>4 messages</span><span>Links & attachments</span><span>Multiple outcomes</span></div><button class="button button-dark" data-launch-demo="inbox">Enter the inbox <span aria-hidden="true">→</span></button></article>
+      <article class="demo-card demo-chat-card"><div class="demo-card-top"><span class="demo-app-icon">◉</span><span class="demo-mode">WORKPLACE CHAT</span><span class="demo-card-score">${demos.chat.completed ? `${demos.chat.points} pts · Complete` : `${demos.chat.points} pts`}</span></div><h2>The “IT technician”</h2><p>Handle a persistent support request as it adapts to your replies. Challenge the identity, verify independently, and protect your account.</p><div class="demo-feature-row"><span>Branching conversation</span><span>Natural responses</span><span>Safe escalation</span></div><button class="button button-dark" data-launch-demo="chat">Open the conversation <span aria-hidden="true">→</span></button></article>
+      <article class="demo-card demo-browser-card"><div class="demo-card-top"><span class="demo-app-icon">⌕</span><span class="demo-mode">BROWSER SIMULATION</span><span class="demo-card-score">${demos.browser.completed ? `${demos.browser.points} pts · Complete` : `${demos.browser.points} pts`}</span></div><h2>Investigate the website</h2><p>Explore a look-alike company portal, inspect its address and security details, and make a decision before interacting with its demo-only sign-in.</p><div class="demo-feature-row"><span>Interactive browser</span><span>Fake login</span><span>No real credentials</span></div><button class="button button-dark" data-launch-demo="browser">Inspect the website <span aria-hidden="true">→</span></button></article>
+    </div>
+    <div class="demo-privacy-note"><strong>Your existing training stays right where it is.</strong><span>The original 30 scenarios, scores, final assessment, and certificate are unchanged. Demo points are tracked separately in this browser.</span></div>`;
+  content.querySelectorAll("[data-launch-demo]").forEach(button => button.addEventListener("click", () => {
+    window.SkillScenarioSimulations.mount(content, button.dataset.launchDemo, () => navigate("demos"));
+    markActiveNavigation();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+  markActiveNavigation();
 }
 
 function emailMarkup(email, clues, opened) {
